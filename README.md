@@ -1,4 +1,5 @@
 # Replay supplement for Imaginary-time estimates and method barriers beyond the two-thirds adiabatic bound
+Research record: [Imaginary-time estimates and method barriers beyond the two-thirds adiabatic bound](https://supermatics.io/research/imaginary-time-pairing-barriers).
 
 Davis Rens, SuperMatics Inc. ([ORCID](https://orcid.org/0000-0001-5839-5197)).
 
