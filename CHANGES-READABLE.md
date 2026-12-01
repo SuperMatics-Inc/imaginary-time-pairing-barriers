@@ -1,10 +1,11 @@
 # Readable revision evidence
 
-- **Review items 1 and 2:** Restored the hypotheses and qualifiers of all fifteen statements and the open target in the results tables. Moved the model conventions ahead of those tables; the abstract defines the reference energy on first use and the text consistently calls `Ω` the phonon energy. The dashed line in the conditional-insertion plot is a reference for the certified spot, not a bound on the curve.
-- **Review item 3:** Split the results into five short tables with explanatory prose in the main text. The natural-amplitude slab theorem remains in the main text. Appendix A holds the positive estimates and proofs, Appendix B the eight method-specific barriers and proofs, and Appendix C the atomic sideband result and open targets.
-- **Review item 4:** `paper/figures/route-map.tex` maps Theorem 1 and Appendices A through C; the exporter takes an explicit compiled PDF or defaults to `paper/main.pdf`. It uses all five vector frames rather than estimating their positions from a caption line. `paper/figures/conditional-gluing-curve.tex` plots the exact conditional insertion from Eq. (28) of `paper/main.tex`, with `V=16`, `N_up=N_down=4`, `a=beta*Omega`, `r=rho*sqrt(U*Omega)`, and `rho^2 >= 128a`. The insertion is not a measured or annealed lattice correlation.
-- **Review item 5:** Replaced en-dash ligatures in editable prose, removed the revision-oriented README paragraph, and handled the two protected proposition text cases at typesetting time without editing the statement source bytes.
-- **Review item 6:** Compared complete statement environments with no normalization. Whitespace, optional titles, labels, and reference commands and targets are all retained. Order alone is ignored.
+- **Round-two review, item 1:** The abstract identifies the square-root scale as a temperature threshold above which algebraic electronic pair correlations are excluded. It states the source-free excursion cutoff and slab width at fixed relaxation energy, not a bound on the size of a pair correlation.
+- **Round-two review, item 2:** The results tables now specify fixed `ρ` and `βΩ` in the mirrored growth limit, the balanced canonical sector for spatial reflection, the centered oscillator Hamiltonian and distinct-orbital covariance for Wick averaging, and the uniform number-coupled coordinate and projected site observable for the absolute moment. The open-target row spells out both `CΩ` and `CΩ log^p(1/Ω)` for fixed `p ≥ 0`.
+- **Round-two review, item 3:** The abstract defines the pairing temperature, oscillator coupling, stiffness, and mass; the prose defines the oscillator count before the slab theorem. `paper/figures/conditional-gluing-curve.tex` plots the exact conditional transfer of an onsite pair between the driven bond's two sites at times `0` and `β/2`, from Eq. (28) of `paper/main.tex`. The setup remains `V=16`, `N_up=N_down=4`, `a=beta*Omega`, `r=rho*sqrt(U*Omega)`, and `rho^2 >= 128a`. The curve and conservative certified spot label `>100` are unchanged. The insertion is not a measured or annealed lattice correlation.
+- **Round-two review, item 4:** The amended campaign contract requires the PDF to stay tracked at `paper/main.pdf`, so the request to untrack it does not apply. The README links both the tracked PDF and the CI workflow for fresh builds. The route-map exporter defaults to the local build under `_readable/build/` and still accepts an explicit PDF. `BUILD.md` documents the clean-archive byte comparison.
+- The main text retains the natural-amplitude slab theorem and five results tables. Appendix A holds the positive estimates and proofs, Appendix B the eight method-specific barriers and proofs, and Appendix C the atomic sideband result and open targets. `paper/figures/route-map.tex` maps Theorem 1 and Appendices A through C; it plots no data.
+- The verbatim check compares complete statement environments with no normalization. Whitespace, optional titles, labels, and reference commands and targets are retained. Order alone is ignored.
 
 Command (run from the repository root):
 
@@ -51,6 +52,7 @@ None. No protected statement was edited.
 
 ## Artifact closure
 
-- `paper/main.pdf`: 21 pages (14 at `origin/main`, 19 at the reviewed revision), 223,083 bytes, SHA-256 `09576dcdf9f448eece4e451c5ac272b3588ff037a1849a573555a0d7d31b157c`.
-- The different SHAs reported for the unpinned builds did not reflect page-rendering differences. The new build recipe fixes `SOURCE_DATE_EPOCH=1795132800` and uses Tectonic 0.17.0 with `-Z deterministic-mode`. The repository carries both TikZ sources and the bibliography, and `BUILD.md` gives the clean-archive byte comparison.
-- The README schematic is 1400 by 843 pixels, exported from the full vector diagram without the caption. The conditional insertion chart is rendered from its tracked TikZ source.
+- `paper/main.pdf`: 21 pages (14 at `origin/main`, 21 at the round-two review), 224,401 bytes, SHA-256 `03e051da0d86deb509aad6848dbfde3d18566b2f24f107bf66e1fa62685f1fe3`.
+- The build uses Tectonic 0.17.0 with `SOURCE_DATE_EPOCH=1795132800` and `-Z deterministic-mode`. The repository carries both TikZ sources and the bibliography.
+- All 21 pages were rendered at 2x and visually checked. The exhibits stay in the main text with their introductions; the transfer plot preserves the certified spot and has no label collisions.
+- The README schematic is 1400 by 844 pixels, exported from the full vector diagram without the caption. The conditional insertion chart is rendered from its tracked TikZ source.

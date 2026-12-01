@@ -4,7 +4,8 @@ from pathlib import Path
 import pymupdf
 
 
-PDF = Path(__file__).resolve().parents[1] / "main.pdf"
+ROOT = Path(__file__).resolve().parents[2]
+PDF = ROOT / "_readable" / "build" / "main.pdf"
 OUTPUT = Path(__file__).with_name("route-map.png")
 CAPTION = "Scope map."
 BOX_HEADINGS = (
@@ -19,7 +20,7 @@ MAX_WIDTH = 1400
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Export the vector scope map, without the manuscript caption.")
-    parser.add_argument("pdf", type=Path, nargs="?", default=PDF, help="Compiled manuscript (default: paper/main.pdf)")
+    parser.add_argument("pdf", type=Path, nargs="?", default=PDF, help="Compiled manuscript (default: _readable/build/main.pdf)")
     args = parser.parse_args()
 
     with pymupdf.open(args.pdf) as document:

@@ -9,7 +9,7 @@ For the spinful square-lattice Holstein and bond SSH models with independent har
 | Eight method-specific barriers | PROVED / CERTIFIED | Named proof routes fail; no physical pairing counterexample |
 | Linear or fixed-log-power pairing ceiling | OPEN | Neither proved nor refuted here |
 
-[Read the manuscript PDF](paper/main.pdf): 21 pages, 223,083 bytes; SHA-256 `09576dcdf9f448eece4e451c5ac272b3588ff037a1849a573555a0d7d31b157c`. This source build is distinct from the cited Zenodo artifacts.
+[Read the manuscript PDF](paper/main.pdf): 21 pages, 224,401 bytes; SHA-256 `03e051da0d86deb509aad6848dbfde3d18566b2f24f107bf66e1fa62685f1fe3`. This source build is distinct from the cited Zenodo artifacts. Fresh builds are available as `imaginary-time-pairing-barriers-paper` in [GitHub Actions](https://github.com/SuperMatics-Inc/imaginary-time-pairing-barriers/actions/workflows/ci.yml).
 
 Research record: [Imaginary-time estimates and method barriers beyond the two-thirds adiabatic bound](https://supermatics.io/research/imaginary-time-pairing-barriers).
 
@@ -21,7 +21,7 @@ This repository accompanies the preprint [Imaginary-time estimates and method ba
 
 This is a paper of positive estimates and method-specific barriers. It is not a linear ceiling. For the spinful square-lattice Holstein and bond Su-Schrieffer-Heeger models with independent harmonic phonons, fixed bare hopping $t>0$, coupling $U>0$, and regular density, whether $k_B T_{\rm pair}\le C\Omega$ (or $\Omega$ times a fixed power of $\log(1/\Omega)$) holds remains OPEN. The paper states no physical family that violates such a ceiling and makes no claim about any material or measured transition temperature. Calculated values here are not measurements.
 
-The exact SSH gluing example isolates one failure: on a fixed, balanced square torus, a controlled phonon excursion and a bounded frozen resolvent can coexist with a large conditional pair insertion between two times. This is an insertion on one history, not an annealed lattice correlation.
+The exact SSH gluing example isolates one failure: on a fixed, balanced square torus, a controlled phonon excursion and a bounded frozen resolvent can coexist with large conditional transfer of an onsite pair between the driven bond's two sites at times $0$ and $\beta/2$. This is an insertion on one history, not an annealed lattice correlation.
 
 The replay scripts check finite exact-rational algebra and multi-precision interval spot points. They do not formalize the unbounded semigroup approximation, continuous-time dyadic chaining, the SU(2) representation decomposition, the Lehmann Hilbert-space limit, any infinite-volume argument, or any lattice pairing ceiling.
 
