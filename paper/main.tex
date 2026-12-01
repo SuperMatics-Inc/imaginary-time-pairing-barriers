@@ -1,6 +1,15 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{longtable}
+\usepackage{array}
+\definecolor{routeblue}{RGB}{0,114,178}
+\definecolor{routeorange}{RGB}{230,159,0}
+\definecolor{routegreen}{RGB}{0,158,115}
 \usepackage[hidelinks,pdfusetitle]{hyperref}
 \newcommand{\DOI}[1]{\mbox{\href{https://doi.org/#1}{\nolinkurl{#1}}}}
 \newtheorem{theorem}{Theorem}
@@ -20,7 +29,11 @@
 \newcommand*{\LINEARFIVEREPO}{https://github.com/SuperMatics-Inc/imaginary-time-pairing-barriers}
 \newcommand{\ifstaged}[3]{\ifx#1\empty #3\else #2\fi}
 \title{Imaginary-time estimates and method barriers beyond the two-thirds adiabatic bound}
-\author{Davis Rens\\SuperMatics Inc.\\\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
+\author{Davis Rens\\
+\href{mailto:davisrens@gmail.com}{davisrens@gmail.com}\\
+% AFFILIATION: confirm with Davis at submission
+SuperMatics Inc.\\
+\href{https://orcid.org/0000-0001-5839-5197}{ORCID 0000-0001-5839-5197}}
 \date{}
 \begin{document}
 \maketitle
@@ -28,8 +41,85 @@
 \begin{abstract}
 For the spinful square-lattice Holstein and bond Su--Schrieffer--Heeger (SSH) models with independent harmonic phonons of energy $\Omega=\hbar\sqrt{K/m}>0$ and relaxation energy $U=F^2/K>0$, a static expansion gives an $\Omega^{1/2}$ upper bound on algebraic electronic pair correlations, and retaining small bounded phonon histories improves the threshold to order $\Omega^{2/3}[\log(E/\Omega)]^{1/3}$. Whether a linear ceiling $k_BT_{\rm pair}\le C\Omega$ (or $\Omega$ times a fixed power of $\log(1/\Omega)$) holds at fixed bare hopping $t>0$, coupling $U>0$, and regular density remains \openstatus. This paper collects the exact imaginary-time machinery available at the linear scale together with eight proved method barriers, each paired with a certified counterexample. On the positive side, we prove imaginary-time reflection positivity in both grand-canonical and fixed-number ensembles, zero-source partition-function sandwiches for the spin-balanced sector $N_\uparrow=N_\downarrow$ and even total particle number, interacting kinetic-gauge Gaussian domination with a continuous natural-amplitude slab excursion budget of order $\Omega$ per oscillator, unit chronological moment and auxiliary-CAR determinant bounds for averaged fermions, a gap-free frozen two-electron Combes--Thomas resolvent estimate of range $J/\tau$, and an $O(\Omega)$ atomic connected pair-susceptibility expansion. On the barrier side, we construct certified obstructions showing why naive routes from these lemmas do not close a linear ceiling: unrestricted zero-mean SSH monodromies with zero determinant and unbounded contractions, palindromic natural-amplitude Wick amplification, failure of instantaneous Fermi-equilibrium tracking, failure of ordinary spatial reflection positivity in nonempty nonfull balanced Holstein sectors, failure of Wick's rule under history averaging, a negative nonzero-Matsubara SSH slow-field Hessian below an explicit $\Omega^{2/3}$ scale, exponential lower bounds on unconditional integrated-field moments, and unbounded charged two-time insertions inside good natural-amplitude slabs. An exact atomic Franck--Condon sideband calculation clarifies why zero-temperature vacuum narrowing alone does not establish a fixed-hopping lattice bound.
 \end{abstract}
+\section{Overview}
 
-\section{Models, conventions, and the open linear target}
+The question is whether the pure spinful square-lattice Holstein and bond Su--Schrieffer--Heeger (SSH) models, at fixed bare hopping $t>0$, coupling $U>0$, and regular density $n\in(0,2)$, have a pair-ordering temperature bounded by $C\Omega$, or by $C\Omega\log^p(1/\Omega)$ for fixed $p\ge 0$, as the phonon frequency $\Omega$ tends to zero. Such a ceiling would quantify how slow lattice motion constrains electronic pair order in these models; separating a failed estimate from a physical counterexample matters to readers using these bounds.
+
+The paper proves source-free imaginary-time and spectral estimates at the $\beta\Omega=O(1)$ scale. It also proves eight method-specific barriers: unrestricted SSH-history determinants and canonical sign issues; loss of Wick factorization under history averaging; conditional unequal-time Wick growth; instantaneous tracking; canonical spatial reflection positivity; slow-field convexity; unconditional absolute-moment majorants; and temporal gluing of frozen resolvents. Each concerns a stated proof route, not a physical counterexample to pair order. Some finite checks have exact-arithmetic or interval replay certificates; those certificates cover the stated checks, not the general proofs.
+
+The ceiling itself remains \openstatus: this paper neither proves nor disproves $k_BT_{\rm pair}\le C\Omega$ or $C\Omega\log^p(1/\Omega)$. It presents no physical family violating a ceiling, no transition-temperature lower bound, and no empirical material claim. The earlier equal-time threshold of order $\Omega^{2/3}[\log(E/\Omega)]^{1/3}$ is context, not an improvement here ($E=t$ for Holstein and $E=t+U$ for SSH).
+
+Figure~\ref{fig:route-map} separates the positive inputs, proof-route barriers, and unresolved step. Table~\ref{tab:results} lists each result with its conditions and status. The main text defines the models and states the source-free slab estimate; Appendix~\ref{app:positive} collects the positive estimates, Appendix~\ref{app:barriers} proves the eight method-specific barriers, and Appendix~\ref{app:atomic} records the atomic sideband result and remaining gap. Figure~\ref{fig:gluing-curve} shows an exact conditional example for the temporal-gluing route, not a physical pairing counterexample.
+
+\begin{figure}[H]
+\centering
+\resizebox{0.98\linewidth}{!}{\input{figures/route-map.tex}}
+\caption{Scope map of this paper. Blue lists positive results, orange lists route-specific barriers, and green marks the unresolved step. The arrows organize the discussion; they do not imply a no-go theorem for pair order. Vector source: \texttt{paper/figures/route-map.tex}; the claims are summarized from Theorem~\ref{thm:slab} and Appendices~\ref{app:positive}--\ref{app:atomic}.}
+\label{fig:route-map}
+\end{figure}
+
+For Figure~\ref{fig:gluing-curve}, $\Omega$ is the phonon frequency, $U$ the coupling, and $\beta$ the inverse temperature; $a=\beta\Omega$. The square torus has $V=16$ sites and the balanced sector has $k=N_\uparrow=N_\downarrow=4$. With dimensionless amplitude parameter $\rho>0$, the driven-bond amplitude is $r=\rho\sqrt{U\Omega}$, where $\rho^2\ge128a$, and the dimensionless half-period insertion is $\eta=r\beta/\pi$. The conditional charged-pair insertion is $(1-k/V)^2\sinh^2\eta=(9/16)\sinh^2\eta$; this is not an annealed lattice correlation or a measurement.
+
+\begin{figure}[H]
+\centering
+\input{figures/conditional-gluing-curve.tex}
+\caption{Exact curve $\frac{9}{16}\sinh^2\eta$ from the conditional gluing formula, Eq.~\eqref{eq:gluing}, for the single-sine-bond SSH history on a $V=16$ square torus with $N_\uparrow=N_\downarrow=4$, $a=\beta\Omega$, $r=\rho\sqrt{U\Omega}$, and $\rho^2\ge128a$. The certified spot $\eta=4$ has insertion greater than $100$. This is a conditional two-time insertion, not an annealed lattice correlation or a measurement. Source: \texttt{paper/main.tex}, Eq.~\eqref{eq:gluing}; vector generator: \texttt{paper/figures/conditional-gluing-curve.tex}.}
+\label{fig:gluing-curve}
+\end{figure}
+
+\subsection*{Results at a glance}
+\begingroup
+\small
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{longtable}{>{\raggedright\arraybackslash}p{.21\linewidth}>{\raggedright\arraybackslash}p{.39\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}>{\raggedright\arraybackslash}p{.17\linewidth}}
+\caption{Results at a glance. Conditions are part of each statement; the open ceiling is not a negative theorem.}\label{tab:results}\\
+\hline
+\textbf{Result} & \textbf{Conditions and scope} & \textbf{Status} & \textbf{Where}\\
+\hline
+\endfirsthead
+\caption[]{Results at a glance (continued).}\\
+\hline
+\textbf{Result} & \textbf{Conditions and scope} & \textbf{Status} & \textbf{Where}\\
+\hline
+\endhead
+Full-path imaginary-time reflection positivity & Either model at any $\beta,\Omega>0$; full phonon path; grand-canonical or any fixed total-$N$ sector; noncommuting SSH couplings allowed. & \proved & App.~\ref{app:positive}, Prop.~\ref{prop:rp}\\
+\hline
+Balanced and even-$N$ zero-source sandwiches & Both models on finite $V$-site lattices: $Z_{\rm bal}\le Z\le(V+1)Z_{\rm bal}$; for even $N$, $Z_{N/2,N/2}\le Z_N\le(N+1)Z_{N/2,N/2}$. Zero-source traces only; no automatic transfer of signed path restrictions or pair-source curvature. & \proved & App.~\ref{app:positive}, Prop.~\ref{prop:sandwich}\\
+\hline
+Natural-amplitude slab budget & Either model, full Fock or invariant fixed-$N$ sector; coordinatewise zero-sum MGF sources; in grand-canonical or spin-balanced sectors, disjoint same-coordinate slabs with $x_j=R_j^2/(32U\Omega^2L_j)\ge16$ obey $P(\cap_jF_j)\le\prod_j4e^{-x_j}$. At $L=\ell/\Omega$, $R=\rho\sqrt{U\Omega}$, $\rho^2\ge512\ell$, the bound is $e^{-m(\rho^2/(32\ell)-\log4)}$. & \proved & Sec.~\ref{sec:slab}, Thm.~\ref{thm:slab}\\
+\hline
+Ordered moments and auxiliary-CAR determinant & Full grand-canonical trace; bounded $A_j$ and $\sum_j\delta_j=\beta$ give $|\Tr(e^{-\delta_1H}A_1\cdots e^{-\delta_mH}A_m)|\le Z\prod_j\|A_j\|$. Any indices and times of the averaged antiperiodic kernel obey $|\det G|\le1$, also after positive-semidefinite diagonal-one interpolation. & \proved & App.~\ref{app:positive}, Prop.~\ref{prop:car-det}\\
+\hline
+Frozen two-electron resolvent bound & Finite square; arbitrary real diagonal; hopping modulus $\le J$; antisymmetric two-electron lift; $|\operatorname{Im}z|=\tau>0$. Then $|[(h_2-z)^{-1}]_{p,q}|\le(2/\tau)e^{-a d(p,q)}$, $a=\log(1+\tau/(16J))$. Frozen only, not annealed. & \proved & App.~\ref{app:positive}, Prop.~\ref{prop:ct}\\
+\hline
+Atomic connected source response & One isolated Holstein site, $t=0$, $g^2=U\Omega/2$; fixed $U>0$ and $a=\beta\Omega>0$: $\chi_{\rm qu}-\chi_{\rm st}=\frac{\Omega}{2U^2}[\coth(a/2)-2/a]+o(\Omega)>0$. Not a lattice susceptibility. & \proved & App.~\ref{app:positive}, Prop.~\ref{prop:atomic-susc}\\
+\hline
+Unrestricted SSH-history barrier & Continuous, periodic, spin-independent zero-mean bond histories on a three-site path embedded in a square torus, with $b_0=t$ elsewhere; some give $\det(I+Y)=0$, unbounded normalized contractions and twist-averaged conditional transfer, and negative canonical fugacity coefficients. & \proved/\allowbreak\certified & App.~\ref{app:barriers}, Prop.~\ref{prop:unrestricted}\\
+\hline
+Mirrored unequal-time Wick growth & Even among continuous, palindromic, commuting SSH histories with full-period $Y=I$ and positive weight, at $r=\rho\sqrt{U\Omega}$ and $\beta=a/\Omega$ the normalized contraction has norm $\frac12\exp[\frac{\rho a}{8}\sqrt{U/\Omega}]$. & \proved/\allowbreak\certified & App.~\ref{app:barriers}, Prop.~\ref{prop:palindromic}\\
+\hline
+Instantaneous tracking barrier & In the same palindromic history at $r=\rho\sqrt{U\Omega}$ and $\beta=a/\Omega$, increments on the bare electronic window $\delta=1/t$ vanish while conditional-occupation error tends to $1/2$. & \proved/\allowbreak\certified & App.~\ref{app:barriers}, Prop.~\ref{prop:tracking}\\
+\hline
+Canonical Holstein spatial-reflection barrier & Any reflection-symmetric finite lattice with reflected halves, any hopping $t$, finite $\beta,\Omega>0$, and balanced $N_\uparrow=N_\downarrow=k$, $0<k<V$: ordinary zero-mode spatial reflection positivity fails, with the mixed-half expectation equal to $-U^2\Var_D(n_A)<0$. & \proved/\allowbreak\certified & App.~\ref{app:barriers}, Prop.~\ref{prop:spatial-rp}\\
+\hline
+Non-Gaussianity after history averaging & Centered Holstein atom at $t=0,\mu=0$, any $\beta,\Omega>0$ (also static annealed $\Omega=0$): connected occupation cumulant $\frac14\tanh(\beta U/4)>0$ while Wick from the averaged 1-RDM gives zero. A free two-orbital, zero-energy spinless canonical $N=1$ state also has cumulant $-1/4$. & \proved/\allowbreak\certified & App.~\ref{app:barriers}, Prop.~\ref{prop:wick-avg}\\
+\hline
+Negative slow-field SSH Hessian & $V=16$ square torus, $N_\uparrow=N_\downarrow=4$, fixed $t,U>0$; static $b_{12}=t-\delta$, other $b_e=t$, $\delta=\nu=2\pi\tau$, dynamic $b_{23}(u)-t=x\cos(\nu u)$. For $\tau=k_BT\le U/32$ and $\tau^3\le U\Omega^2/1024$, the balanced effective-action Hessian $S_{\rm eff}''(0)/\beta<0$. Not a pairing threshold. & \proved/\allowbreak\certified & App.~\ref{app:barriers}, Prop.~\ref{prop:hessian}\\
+\hline
+Absolute-moment majorant barrier & Isolated Holstein atom or free projected harmonic coordinate, every $c>0$: $\log\mathbb E e^{c\int_0^\beta|v|}\ge c^2U\beta/[4(1+(2\pi/(\beta\Omega))^2)]$, and at $\beta\Omega=1$ this is $>c^2U/(164\Omega)$. A uniform mode gives a lattice lower bound on any finite square at any $t>0$ and balanced filling. This excludes only unconditional polynomial majorants paying that moment. & \proved/\allowbreak\certified & App.~\ref{app:barriers}, Prop.~\ref{prop:abs-moment}\\
+\hline
+Good-block temporal-gluing barrier & Fixed finite square SSH torus, $N_\uparrow=N_\downarrow=k$, $0<k<V$; all static hoppings canceled; one bond driven by $h(u)=-r\sin(2\pi u/\beta)K_{12}$ with $\beta=a/\Omega$, $r=\rho\sqrt{U\Omega}$, $\rho^2\ge128a$. The full period matrix is $I$; the slab parameter is $x=(2r)^2/(32D\beta)=\rho^2/(8a)\ge16$, weights are constant, and frozen resolvents satisfy the stated bound, yet the charged insertion is $(1-k/V)^2\sinh^2\eta$, $\eta=r\beta/\pi$, hence superpolynomial. & \proved/\allowbreak\certified & App.~\ref{app:barriers}, Prop.~\ref{prop:gluing}\\
+\hline
+Atomic Franck--Condon sidebands & Centered Holstein atom at $T=t=0$, $\Lambda=2U/\Omega$: weight below $A\Omega$ is $e^{-2U/\Omega}\sum_{m=0}^{\lfloor A\rfloor}(2U/\Omega)^m/m!$, exponentially small at fixed $A,U>0$ as $\Omega\downarrow0$. No lattice-stiffness conclusion. & \proved/\allowbreak\certified & App.~\ref{app:atomic}, Prop.~\ref{prop:fc}\\
+\hline
+Pairing-temperature ceiling & Pure spinful square-lattice Holstein and bond-SSH models; fixed $t,U>0$ and regular density $n\in(0,2)$; linear or fixed-log-power bound as $\Omega\downarrow0$. & \openstatus & Sec.~\ref{sec:open-target}\\
+\hline
+\end{longtable}
+\endgroup
+
+
+\section{Models, conventions, and the open linear target}\label{sec:open-target}
 
 Let $\Lambda$ be a finite periodic nearest-neighbor square lattice with $V=|\Lambda|$ sites and graph distance $d$. Two spin species $\sigma\in\{\uparrow,\downarrow\}$ act through annihilators $c_{x\sigma}$. Write $n_x=\sum_\sigma c_{x\sigma}^\dagger c_{x\sigma}$ and $N=\sum_x n_x$, and for each undirected nearest-neighbor bond $e=\{x,y\}$ define
 \[
@@ -50,7 +140,42 @@ The central target remaining after~\cite{linear4} is explicit:
 \end{quote}
 No physical counterexample violating a linear ceiling is exhibited here, and no physical transition-temperature lower bound or empirical material claim is made. Throughout, \proved{} marks analytical theorems and propositions proved in the text, \certified{} marks finite exact-rational or multi-precision interval verifications executed in the accompanying offline replay scripts (\nolinkurl{replay/linear5/replay.py}, $24$ mutant guards, and \nolinkurl{replay/stage3/replay.py}, $12$ mutant guards), and \openstatus{} marks targets that remain unresolved.
 
-\section{Positive imaginary-time and spectral estimates}
+\section{A source-free natural-amplitude estimate}\label{sec:slab}
+
+The main positive result controls the probability of simultaneous large field increments on separated imaginary-time slabs. It applies without fixing the static phonon modes. A zero-sum exponential gauge turns vertex sources into kinetic drifts, and Schatten and trace-Hölder bounds control the resulting trace. Continuous dyadic chaining then turns increment tails into the simultaneous slab estimate. Full details are in Appendix~\ref{app:positive}. This is a path estimate, not a pairing-correlation estimate or a ceiling.
+\begin{theorem}[Interacting increment MGF and natural-amplitude slab budget, \proved]\label{thm:slab}
+Consider either model~\eqref{eq:model} on full Fock space or any invariant fixed-number sector. Partition $[0,\beta]$ into $m$ intervals of lengths $\delta_j>0$ ($\sum_j\delta_j=\beta$) with vertices $t_j$. Given vertex vectors $\lambda_j\in\mathbb R^M$ with $\sum_j\lambda_j=0$ coordinatewise, choose constant arc vectors $q_j$ such that $\lambda_j=q_{j-1}-q_j$ and set $\bar q=\beta^{-1}\sum_j \delta_j q_j$. Then
+\begin{equation}\label{eq:gauge-mgf}
+ \bigl|Z\,\mathbb E\exp\!\bigl(\sum_j \lambda_j\cdot b(t_j)\bigr)\bigr|
+ \le Z\exp\!\left(\frac{D}{2}\sum_j \delta_j |q_j-\bar q|^2\right).
+\end{equation}
+In the grand-canonical ensemble and in every spin-balanced sector $N_\uparrow=N_\downarrow=k$, the normalized Euclidean functional is a positive probability measure, and~\eqref{eq:gauge-mgf} yields:
+\begin{enumerate}
+\item[(a)] For every single coordinate $e$, $s\in(0,\beta)$, and $\eta\in\mathbb R$,
+\begin{equation}\label{eq:inc-mgf}
+ \mathbb E\exp[\eta(b_e(s)-b_e(0))] \le \exp\!\left(\frac{U\Omega^2\eta^2 s(\beta-s)}{2\beta}\right).
+\end{equation}
+\item[(b)] For $v_e(t)=b_e(t)-\beta^{-1}\int_0^\beta b_e(u)\,du$,
+\begin{equation}\label{eq:proj-tail}
+ \mathbb E\exp(\eta v_e(t))\le \exp(D\eta^2\beta/24),\qquad
+ P(|v_e(t)|\ge r)\le 2\exp\!\bigl(-6r^2/(D\beta)\bigr).
+\end{equation}
+\item[(c)] Let $I_j$ be time slabs of lengths $L_j$ on coordinates $e_j$ such that intervals sharing a coordinate are disjoint, and set $F_j=\{\sup_{t\in I_j}|b_{e_j}(t)-b_{e_j}(\mathrm{left}(I_j))|>R_j\}$. If $x_j=R_j^2/(32DL_j)\ge 16$ for every $j$, then
+\begin{equation}\label{eq:slab-budget}
+ P\!\left(\bigcap_j F_j\right)\le \prod_j \bigl[4\exp(-x_j)\bigr].
+\end{equation}
+In particular, on $m$ permitted slabs of width $L=\ell/\Omega$ and natural amplitude $R=\rho\sqrt{U\Omega}$ with $\rho^2\ge 512\ell$,
+\begin{equation}\label{eq:natural-slab}
+ P\!\left(\bigcap_{j=1}^m F_j\right)\le \exp\!\left[-m\left(\frac{\rho^2}{32\ell}-\log 4\right)\right],
+\end{equation}
+uniformly in volume, hopping, and static parameters.
+\end{enumerate}
+\end{theorem}
+
+\clearpage
+\appendix
+
+\section{Positive imaginary-time and spectral estimates}\label{app:positive}
 
 We begin with the exact positive statements that survive at the linear scale $\beta\Omega=O(1)$ without assuming small temporal amplitudes.
 
@@ -113,34 +238,6 @@ Both sandwiches imply equality of zero-source thermodynamic pressures. Neither i
 
 \subsection{Interacting kinetic-gauge Gaussian domination and slab budget}
 
-\begin{theorem}[Interacting increment MGF and natural-amplitude slab budget, \proved]\label{thm:slab}
-Consider either model~\eqref{eq:model} on full Fock space or any invariant fixed-number sector. Partition $[0,\beta]$ into $m$ intervals of lengths $\delta_j>0$ ($\sum_j\delta_j=\beta$) with vertices $t_j$. Given vertex vectors $\lambda_j\in\mathbb R^M$ with $\sum_j\lambda_j=0$ coordinatewise, choose constant arc vectors $q_j$ such that $\lambda_j=q_{j-1}-q_j$ and set $\bar q=\beta^{-1}\sum_j \delta_j q_j$. Then
-\begin{equation}\label{eq:gauge-mgf}
- \bigl|Z\,\mathbb E\exp\!\bigl(\sum_j \lambda_j\cdot b(t_j)\bigr)\bigr|
- \le Z\exp\!\left(\frac{D}{2}\sum_j \delta_j |q_j-\bar q|^2\right).
-\end{equation}
-In the grand-canonical ensemble and in every spin-balanced sector $N_\uparrow=N_\downarrow=k$, the normalized Euclidean functional is a positive probability measure, and~\eqref{eq:gauge-mgf} yields:
-\begin{enumerate}
-\item[(a)] For every single coordinate $e$, $s\in(0,\beta)$, and $\eta\in\mathbb R$,
-\begin{equation}\label{eq:inc-mgf}
- \mathbb E\exp[\eta(b_e(s)-b_e(0))] \le \exp\!\left(\frac{U\Omega^2\eta^2 s(\beta-s)}{2\beta}\right).
-\end{equation}
-\item[(b)] For $v_e(t)=b_e(t)-\beta^{-1}\int_0^\beta b_e(u)\,du$,
-\begin{equation}\label{eq:proj-tail}
- \mathbb E\exp(\eta v_e(t))\le \exp(D\eta^2\beta/24),\qquad
- P(|v_e(t)|\ge r)\le 2\exp\!\bigl(-6r^2/(D\beta)\bigr).
-\end{equation}
-\item[(c)] Let $I_j$ be time slabs of lengths $L_j$ on coordinates $e_j$ such that intervals sharing a coordinate are disjoint, and set $F_j=\{\sup_{t\in I_j}|b_{e_j}(t)-b_{e_j}(\mathrm{left}(I_j))|>R_j\}$. If $x_j=R_j^2/(32DL_j)\ge 16$ for every $j$, then
-\begin{equation}\label{eq:slab-budget}
- P\!\left(\bigcap_j F_j\right)\le \prod_j \bigl[4\exp(-x_j)\bigr].
-\end{equation}
-In particular, on $m$ permitted slabs of width $L=\ell/\Omega$ and natural amplitude $R=\rho\sqrt{U\Omega}$ with $\rho^2\ge 512\ell$,
-\begin{equation}\label{eq:natural-slab}
- P\!\left(\bigcap_{j=1}^m F_j\right)\le \exp\!\left[-m\left(\frac{\rho^2}{32\ell}-\log 4\right)\right],
-\end{equation}
-uniformly in volume, hopping, and static parameters.
-\end{enumerate}
-\end{theorem}
 
 \begin{proof}
 We first establish the non-Hermitian Schatten estimate: for any real vector $q\in\mathbb R^M$, letting $A_q=D\,q\cdot p$, every $t>0$ and $1\le p<\infty$ obey
@@ -237,9 +334,9 @@ where $R_a(s)=[\cosh(a/2)-\cosh(\Omega(s-\beta/2))]/\sinh(a/2)$. Because $R_a(s)
 
 Proposition~\ref{prop:atomic-susc} supplies an exact $O(\Omega)$ soluble benchmark for connected source interpolation, contrasting with the bulk additive free-energy sandwich. It is a $t=0$ atomic check, not a square-lattice susceptibility bound. In \texttt{replay/linear5/replay.py}, the endpoint moment factor $2\cdot(2/8)=1/2$ is \certified{}.
 
-\section{Certified barriers to linear-scale closure}
+\section{Certified barriers to linear-scale closure}\label{app:barriers}
 
-We now exhibit eight exact obstructions showing why natural extensions of Section~2 fail to close a linear ceiling. Each barrier is paired with a certified finite example.
+The following exact obstructions show where several selected arguments in Appendix~\ref{app:positive} stop short of closing a linear ceiling; each is paired with a certified finite example.
 
 \subsection{Unrestricted continuous SSH monodromies}
 
@@ -398,7 +495,7 @@ Because $h(u)$ commutes at all times and integrates to zero over $[0,\beta]$, th
 
 At the certified spot $V=16,k=4,\eta=4$ in \texttt{replay/stage3/replay.py}, $(9/16)\sinh^2(4)>100$ while $16^2/8=32\ge 16$. Proposition~\ref{prop:gluing} shows that replacing a desired annealed bound by a pointwise good-amplitude bound with a polynomial prefactor is false, even when instantaneous resolvents obey~\eqref{eq:ct}. It does not refute an equal-time spatial clustering bound or an annealed estimate that integrates the coupled field weight before taking absolute values.
 
-\section{Atomic Franck--Condon sidebands and the remaining gap}
+\section{Atomic Franck--Condon sidebands and the remaining gap}\label{app:atomic}
 
 We close by checking an alternative physical intuition, polaronic tunnelling suppression, and stating the exact open targets.
 

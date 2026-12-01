@@ -51,3 +51,6 @@ references:
         orcid: 'https://orcid.org/0000-0001-5839-5197'
     year: 2026
     doi: 10.5281/zenodo.24369897
+
+# Local readable-source build (not the cited preprint or replay-supplement artifact):
+# 19 pages; 216664 bytes; SHA-256 8f0bc487fb89063fb269d24838c1dd19e50c06fda0e1f12257cdc2ec97ef5980

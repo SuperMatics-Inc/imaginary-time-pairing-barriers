@@ -1,4 +1,16 @@
 # Replay supplement for Imaginary-time estimates and method barriers beyond the two-thirds adiabatic bound
+For the spinful square-lattice Holstein and bond SSH models with independent harmonic phonons, this paper proves finite-system imaginary-time estimates, including a natural-amplitude phonon-fluctuation bound. It also proves eight method-specific barriers: named proof routes fail under the stated conditions. These are not physical counterexamples to pair order. Whether a linear or fixed-log-power pairing ceiling holds at fixed $t,U>0$ and regular density remains OPEN; this paper neither proves nor refutes that ceiling.
+
+![Overview of proved inputs, route-specific barriers, and the open pairing ceiling.](paper/figures/route-map.png)
+
+| Finding | Status | Scope |
+|---|---|---|
+| Natural-amplitude slab budget | PROVED | A source-free finite-system fluctuation estimate |
+| Eight method-specific barriers | PROVED / CERTIFIED | Named proof routes fail; no physical pairing counterexample |
+| Linear or fixed-log-power pairing ceiling | OPEN | Neither proved nor refuted here |
+
+Local readable-source build (not the cited preprint or replay-supplement artifact): 19 pages, 216,664 bytes; SHA-256 `8f0bc487fb89063fb269d24838c1dd19e50c06fda0e1f12257cdc2ec97ef5980`. The PDF remains an untracked local artifact at `_readable/main.pdf`.
+
 Research record: [Imaginary-time estimates and method barriers beyond the two-thirds adiabatic bound](https://supermatics.io/research/imaginary-time-pairing-barriers).
 
 Davis Rens, SuperMatics Inc. ([ORCID](https://orcid.org/0000-0001-5839-5197)).
@@ -8,6 +20,8 @@ This repository accompanies the preprint [Imaginary-time estimates and method ba
 ## Scope and evidence
 
 This is a paper of positive estimates and method-specific barriers. It is not a linear ceiling. For the spinful square-lattice Holstein and bond Su-Schrieffer-Heeger models with independent harmonic phonons, fixed bare hopping $t>0$, coupling $U>0$, and regular density, whether $k_B T_{\rm pair}\le C\Omega$ (or $\Omega$ times a fixed power of $\log(1/\Omega)$) holds remains OPEN. The paper states no physical family that violates such a ceiling and makes no claim about any material or measured transition temperature. Calculated values here are not measurements.
+
+The readable manuscript opens with a plain-language overview, a scope schematic, a quantitative conditional-insertion curve, and a results-at-a-glance table. The natural-amplitude slab theorem is stated in the main text; the detailed estimates and method-barrier proofs are in appendices. The figures are generated from the vector sources and exact formula cited in their captions.
 
 The replay scripts check finite exact-rational algebra and multi-precision interval spot points. They do not formalize the unbounded semigroup approximation, continuous-time dyadic chaining, the SU(2) representation decomposition, the Lehmann Hilbert-space limit, any infinite-volume argument, or any lattice pairing ceiling.
 

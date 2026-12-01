@@ -1,0 +1,29 @@
+\begin{tikzpicture}[x=1cm,y=1cm, every node/.style={font=\small},
+  frame/.style={draw, rounded corners, thick, inner sep=7pt, align=center},
+  input/.style={frame, draw=routeblue, fill=routeblue!8},
+  barrier/.style={frame, draw=routeorange, fill=routeorange!10},
+  open/.style={frame, draw=routegreen!70!black, fill=routegreen!8}]
+\node[frame, fill=black!4, text width=14.8cm] (target) at (0,0)
+  {\textbf{Question in the pure models}\\
+   Spinful square-lattice Holstein and bond SSH; fixed $t,U>0$, regular density, and $\Omega\to0$.};
+\node[input, text width=6.5cm, align=left] (inputs) at (-3.85,-3.0)
+  {\textbf{Proved inputs}\\[2pt]
+   $\bullet$ Full-path imaginary-time reflection positivity and zero-source trace sandwiches\\
+   $\bullet$ Source-free natural-amplitude slab budget\\
+   $\bullet$ Frozen two-electron resolvent and averaged two-point determinant bounds};
+\node[barrier, text width=6.5cm, align=left] (routes) at (3.85,-3.0)
+  {\textbf{Specific proof-route barriers}\\[2pt]
+   $\bullet$ Unrestricted SSH histories: singular $I+Y$ and unbounded conditional transfer\\
+   $\bullet$ Palindromic histories: Wick growth and tracking error\\
+   $\bullet$ Spatial reflection, averaged Wick, phonon-only convexity, absolute moments, and pointwise gluing};
+\node[open, text width=14.8cm] (gap) at (0,-6.3)
+  {\textbf{Unresolved step}\\
+   An annealed charged-transport estimate that retains imaginary-time history, followed by transfer to fixed density.};
+\node[frame, draw=black, fill=black!4, text width=14.8cm] (ceiling) at (0,-8.1)
+  {$\mathbf{OPEN}$: the linear-scale pairing ceiling is neither proved nor refuted here.};
+\draw[->, thick, color=black!65] (target.south) -- (inputs.north);
+\draw[->, thick, color=black!65] (target.south) -- (routes.north);
+\draw[->, thick, color=black!65] (inputs.south) -- (gap.north west);
+\draw[->, thick, color=black!65] (routes.south) -- (gap.north east);
+\draw[->, thick, color=black!65] (gap.south) -- (ceiling.north);
+\end{tikzpicture}

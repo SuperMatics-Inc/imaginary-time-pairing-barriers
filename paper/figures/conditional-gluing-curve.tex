@@ -1,0 +1,24 @@
+\begin{tikzpicture}[x=1.4cm,y=0.01cm, every node/.style={font=\small}]
+\draw[->, thick] (0,0) -- (4.55,0);
+\draw[->, thick] (0,0) -- (0,465);
+\foreach \y in {100,200,300,400} {
+  \draw[gray!35] (0,\y) -- (4.08,\y);
+  \node[left] at (0,\y) {\scriptsize \y};
+}
+\foreach \x in {0,1,2,3,4} {
+  \draw[gray!55] (\x,0) -- (\x,-6);
+  \node[below] at (\x,-10) {\scriptsize \x};
+}
+\node[rotate=90] at (-0.8,220) {\scriptsize Conditional two-time insertion};
+\node at (2.2,-34) {\scriptsize $\eta$};
+\draw[routeorange, dashed, thick] (0,100) -- (4.05,100);
+\node[anchor=west, routeorange!80!black] at (4.08,100) {\scriptsize $100$};
+\draw[routeblue, very thick, domain=0:4, samples=120, variable=\x]
+  plot (\x,{9/16*((exp(\x)-exp(-\x))/2)^2});
+\coordinate (etaFour) at (4,{9/16*((exp(4)-exp(-4))/2)^2});
+\fill[routegreen!70!black] (etaFour) circle[radius=2.4pt];
+\node[align=left, anchor=west] at (2.0,355)
+  {\scriptsize Certified spot:\\[-1pt]$\eta=4$, insertion $>100$};
+\draw[->, thick, color=routegreen!70!black] (3.18,355) -- (etaFour);
+\node[anchor=north] at (2.2,-62) {\scriptsize $\frac{9}{16}\sinh^2\eta$};
+\end{tikzpicture}
