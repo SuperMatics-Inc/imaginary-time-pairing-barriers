@@ -1,5 +1,7 @@
 # Readable revision evidence
 
+- **Round-three review, item 1:** Table 4, the prose immediately before Proposition 13, and the README state that $a=\beta\Omega$, $\rho$, and $U$ are fixed and positive as $\Omega\downarrow0$. The slab condition $\rho^2\ge128a$ alone does not imply the growth asserted in that limit.
+- **Round-three review, item 2:** The gluing, palindromic Wick, and instantaneous tracking examples state $\mu=0$ (unit fugacity) where their exact grand-canonical weights, contractions, or occupations use it. The balanced-sector formula, both figure sources, and the certified spot are unchanged.
 - **Round-two review, item 1:** The abstract identifies the square-root scale as a temperature threshold above which algebraic electronic pair correlations are excluded. It states the source-free excursion cutoff and slab width at fixed relaxation energy, not a bound on the size of a pair correlation.
 - **Round-two review, item 2:** The results tables now specify fixed `ρ` and `βΩ` in the mirrored growth limit, the balanced canonical sector for spatial reflection, the centered oscillator Hamiltonian and distinct-orbital covariance for Wick averaging, and the uniform number-coupled coordinate and projected site observable for the absolute moment. The open-target row spells out both `CΩ` and `CΩ log^p(1/Ω)` for fixed `p ≥ 0`.
 - **Round-two review, item 3:** The abstract defines the pairing temperature, oscillator coupling, stiffness, and mass; the prose defines the oscillator count before the slab theorem. `paper/figures/conditional-gluing-curve.tex` plots the exact conditional transfer of an onsite pair between the driven bond's two sites at times `0` and `β/2`, from Eq. (28) of `paper/main.tex`. The setup remains `V=16`, `N_up=N_down=4`, `a=beta*Omega`, `r=rho*sqrt(U*Omega)`, and `rho^2 >= 128a`. The curve and conservative certified spot label `>100` are unchanged. The insertion is not a measured or annealed lattice correlation.
@@ -52,7 +54,7 @@ None. No protected statement was edited.
 
 ## Artifact closure
 
-- `paper/main.pdf`: 21 pages (14 at `origin/main`, 21 at the round-two review), 224,401 bytes, SHA-256 `03e051da0d86deb509aad6848dbfde3d18566b2f24f107bf66e1fa62685f1fe3`.
+- `paper/main.pdf`: 21 pages (14 at `origin/main`, 21 at the round-three review), 224,954 bytes, SHA-256 `a60cb1547096979664fb1b1f501ddcb94fc6d12968c779e40f0e0a68b735a39a`.
 - The build uses Tectonic 0.17.0 with `SOURCE_DATE_EPOCH=1795132800` and `-Z deterministic-mode`. The repository carries both TikZ sources and the bibliography.
-- All 21 pages were rendered at 2x and visually checked. The exhibits stay in the main text with their introductions; the transfer plot preserves the certified spot and has no label collisions.
+- All 21 pages were rendered at 2x and visually checked. Only pages 7, 8, 16, and 19 changed relative to the round-three review. The figures on pages 2 and 9 are pixel-identical to that build; the exhibits stay in the main text with their introductions.
 - The README schematic is 1400 by 844 pixels, exported from the full vector diagram without the caption. The conditional insertion chart is rendered from its tracked TikZ source.

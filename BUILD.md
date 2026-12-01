@@ -2,7 +2,7 @@
 
 Use Tectonic 0.17.0. The inputs are `paper/main.tex`, `paper/refs.bib`, and the two TikZ sources under `paper/figures/`, together with Tectonic's TeX bundle. The README PNG and checked-in PDF are outputs, not build inputs.
 
-The pinned `paper/main.pdf` has 21 pages and 224,401 bytes. Its SHA-256 is `03e051da0d86deb509aad6848dbfde3d18566b2f24f107bf66e1fa62685f1fe3`.
+The pinned `paper/main.pdf` has 21 pages and 224,954 bytes. Its SHA-256 is `a60cb1547096979664fb1b1f501ddcb94fc6d12968c779e40f0e0a68b735a39a`.
 
 From the repository root, build into a separate directory so the checked-in PDF remains available for comparison:
 
