@@ -4,12 +4,12 @@ For the spinful square-lattice Holstein and bond SSH models with independent har
 ![Overview of proved inputs, route-specific barriers, and the open pairing ceiling.](paper/figures/route-map.png)
 
 | Finding | Status | Scope |
-|---|---|---|
+| :-- | :-- | :-- |
 | Natural-amplitude slab budget | PROVED | A source-free finite-system fluctuation estimate |
 | Eight method-specific barriers | PROVED / CERTIFIED | Named proof routes fail; no physical pairing counterexample |
 | Linear or fixed-log-power pairing ceiling | OPEN | Neither proved nor refuted here |
 
-Local readable-source build (not the cited preprint or replay-supplement artifact): 19 pages, 216,664 bytes; SHA-256 `8f0bc487fb89063fb269d24838c1dd19e50c06fda0e1f12257cdc2ec97ef5980`. The PDF remains an untracked local artifact at `_readable/main.pdf`.
+[Read the manuscript PDF](paper/main.pdf): 21 pages, 223,083 bytes; SHA-256 `09576dcdf9f448eece4e451c5ac272b3588ff037a1849a573555a0d7d31b157c`. This source build is distinct from the cited Zenodo artifacts.
 
 Research record: [Imaginary-time estimates and method barriers beyond the two-thirds adiabatic bound](https://supermatics.io/research/imaginary-time-pairing-barriers).
 
@@ -21,12 +21,12 @@ This repository accompanies the preprint [Imaginary-time estimates and method ba
 
 This is a paper of positive estimates and method-specific barriers. It is not a linear ceiling. For the spinful square-lattice Holstein and bond Su-Schrieffer-Heeger models with independent harmonic phonons, fixed bare hopping $t>0$, coupling $U>0$, and regular density, whether $k_B T_{\rm pair}\le C\Omega$ (or $\Omega$ times a fixed power of $\log(1/\Omega)$) holds remains OPEN. The paper states no physical family that violates such a ceiling and makes no claim about any material or measured transition temperature. Calculated values here are not measurements.
 
-The readable manuscript opens with a plain-language overview, a scope schematic, a quantitative conditional-insertion curve, and a results-at-a-glance table. The natural-amplitude slab theorem is stated in the main text; the detailed estimates and method-barrier proofs are in appendices. The figures are generated from the vector sources and exact formula cited in their captions.
+The exact SSH gluing example isolates one failure: on a fixed, balanced square torus, a controlled phonon excursion and a bounded frozen resolvent can coexist with a large conditional pair insertion between two times. This is an insertion on one history, not an annealed lattice correlation.
 
 The replay scripts check finite exact-rational algebra and multi-precision interval spot points. They do not formalize the unbounded semigroup approximation, continuous-time dyadic chaining, the SU(2) representation decomposition, the Lehmann Hilbert-space limit, any infinite-volume argument, or any lattice pairing ceiling.
 
 | Result | Label | Evidence |
-|---|---|---|
+| :-- | :-- | :-- |
 | Imaginary-time reflection positivity, balanced and SU(2) zero-source sandwiches, interacting increment generating function and natural-amplitude slab budget, ordered-moment and auxiliary-CAR determinant bounds, gap-free frozen two-electron Combes-Thomas-type estimate, atomic connected source response | PROVED | `paper/main.tex`, `replay/linear5/RIGOR.md`, `replay/stage3/RIGOR.md` |
 | Eight method barriers (unrestricted history, mirrored Wick growth, adiabatic tracking, canonical Holstein spatial reflection positivity, non-Gaussianity of averaged fermions, slow-field Hessian below $\Omega^{2/3}$, absolute-moment majorant, good-block temporal gluing) and the atomic Franck-Condon sideband weight | PROVED | `paper/main.tex` and the two `RIGOR.md` notes |
 | Exact-rational finite identities and guards, with 24 mutant checks (`replay/linear5`) and 12 mutant checks (`replay/stage3`), 36 in total | CERTIFIED | `replay/linear5/replay.py --all-mutants`, `replay/stage3/replay.py --all-mutants` |
@@ -41,7 +41,7 @@ Sections 1 through 7 and 12 through 18 of the LINEAR5 RIGOR note received PASS i
 
 ## Contents and replay
 
-- `paper/` contains the manuscript source and bibliography.
+- `paper/` contains the manuscript PDF, source, bibliography, and figures.
 - `replay/linear5/` contains the replay (`replay.py`, 24 mutants), the companion proof note `RIGOR.md`, and the handoff `RESULT.md`.
 - `replay/stage3/` contains the second replay (`replay.py`, 12 mutants), the companion proof note `RIGOR.md`, and the handoff `RESULT.md`.
 - `CITATION.cff` gives citation metadata. `MANIFEST.sha256` pins the released source tree.
@@ -57,13 +57,7 @@ python -m pip install mpmath==1.4.1
 sha256sum -c MANIFEST.sha256
 ```
 
-The manuscript can be built from `paper/` with Tectonic:
-
-```sh
-tectonic --keep-logs main.tex
-```
-
-The GitHub Actions workflow verifies the source manifest, runs both replay scripts with `--all-mutants`, checks prose punctuation, and builds the manuscript with Tectonic. It uploads the resulting PDF as a workflow artifact.
+See [BUILD.md](BUILD.md) for the pinned Tectonic build, clean-archive byte comparison, and PNG export. The GitHub Actions workflow verifies the manifest, runs both replays with `--all-mutants`, checks punctuation, and uploads a fresh PDF built from source.
 
 ## Licenses and provenance
 

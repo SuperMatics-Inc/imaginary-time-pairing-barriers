@@ -13,7 +13,7 @@
    $\bullet$ Frozen two-electron resolvent and averaged two-point determinant bounds};
 \node[barrier, text width=6.5cm, align=left] (routes) at (3.85,-3.0)
   {\textbf{Specific proof-route barriers}\\[2pt]
-   $\bullet$ Unrestricted SSH histories: singular $I+Y$ and unbounded conditional transfer\\
+   $\bullet$ Unrestricted SSH histories: vanishing determinant and unbounded conditional transfer\\
    $\bullet$ Palindromic histories: Wick growth and tracking error\\
    $\bullet$ Spatial reflection, averaged Wick, phonon-only convexity, absolute moments, and pointwise gluing};
 \node[open, text width=14.8cm] (gap) at (0,-6.3)
@@ -21,9 +21,9 @@
    An annealed charged-transport estimate that retains imaginary-time history, followed by transfer to fixed density.};
 \node[frame, draw=black, fill=black!4, text width=14.8cm] (ceiling) at (0,-8.1)
   {$\mathbf{OPEN}$: the linear-scale pairing ceiling is neither proved nor refuted here.};
-\draw[->, thick, color=black!65] (target.south) -- (inputs.north);
-\draw[->, thick, color=black!65] (target.south) -- (routes.north);
-\draw[->, thick, color=black!65] (inputs.south) -- (gap.north west);
-\draw[->, thick, color=black!65] (routes.south) -- (gap.north east);
-\draw[->, thick, color=black!65] (gap.south) -- (ceiling.north);
+\draw[->, thick, color=black!65] (target.south) to (inputs.north);
+\draw[->, thick, color=black!65] (target.south) to (routes.north);
+\draw[->, thick, color=black!65] (inputs.south) to ([xshift=-3.85cm]gap.north);
+\draw[->, thick, color=black!65] (routes.south) to ([xshift=3.85cm]gap.north);
+\draw[->, thick, color=black!65] (gap.south) to (ceiling.north);
 \end{tikzpicture}

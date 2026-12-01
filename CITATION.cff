@@ -52,5 +52,5 @@ references:
     year: 2026
     doi: 10.5281/zenodo.24369897
 
-# Local readable-source build (not the cited preprint or replay-supplement artifact):
-# 19 pages; 216664 bytes; SHA-256 8f0bc487fb89063fb269d24838c1dd19e50c06fda0e1f12257cdc2ec97ef5980
+# Checked-in source build: paper/main.pdf (not the cited Zenodo artifacts).
+# 21 pages; 223083 bytes; SHA-256 09576dcdf9f448eece4e451c5ac272b3588ff037a1849a573555a0d7d31b157c
